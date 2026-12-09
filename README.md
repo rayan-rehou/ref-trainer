@@ -11,6 +11,10 @@ Card? (n = none, y = yellow, r = red) > r
   ✓ Great call! Correct: penalty kick to Team A, and denying an obvious goal by handball is a sending-off.
 ```
 
+![Ref Trainer demo](ref-trainer-demo.gif)
+
+*Demo: a recorded session of the program. The AI's replies were replayed for the recording, so it runs the same every time.*
+
 ## Setup
 
 1. `pip install -r requirements.txt`
@@ -49,9 +53,12 @@ Both API calls use **structured outputs** (`client.responses.parse(..., text_for
 
 The AI can still get a Law wrong, especially in tricky situations. When a call seems off, check it in the official Laws: https://www.theifab.com/laws-of-the-game-documents/
 
-## Ideas to extend it
+## What's next
 
-- Load the official Laws PDF and give the AI the relevant section, so answers are based on the real text.
-- Add a "practise my weakest topic" mode that reads `ref_stats.json`.
-- Add a timer: real referees have about 2 seconds to decide.
-- A web version with Streamlit.
+This is a first version. I plan to grow Ref Trainer into a full app that referees can actually use:
+
+- **Rules engine:** decide offside and restarts in code (player positions as coordinates), and use the AI only to write the story around each situation.
+- **Pitch diagrams:** draw each situation on a 2D pitch from the same coordinates.
+- **Grounded in the official Laws:** load the IFAB Laws PDF so every explanation cites the exact Law and page.
+- **Smart practice:** bring missed calls back at the right time with spaced repetition.
+- **A real app:** a web version with accounts and progress tracking, in English and French, tested with local referees.
