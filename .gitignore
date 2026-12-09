@@ -1,0 +1,12 @@
+# Personal files created when you run the trainer
+ref_stats.json
+ref_review_*.md
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
